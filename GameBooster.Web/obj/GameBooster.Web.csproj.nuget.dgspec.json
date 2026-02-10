@@ -1,0 +1,366 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Web\\GameBooster.Web.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Core\\GameBooster.Core.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Core\\GameBooster.Core.csproj",
+        "projectName": "GameBooster.Core",
+        "projectPath": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Core\\GameBooster.Core.csproj",
+        "packagesPath": "C:\\Users\\yafpr\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Core\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\yafpr\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.Extensions.Identity.Stores": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[9.0.11, 9.0.11]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[9.0.11, 9.0.11]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[9.0.11, 9.0.11]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Data\\GameBooster.Data.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Data\\GameBooster.Data.csproj",
+        "projectName": "GameBooster.Data",
+        "projectPath": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Data\\GameBooster.Data.csproj",
+        "packagesPath": "C:\\Users\\yafpr\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Data\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\yafpr\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Core\\GameBooster.Core.csproj": {
+                "projectPath": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Core\\GameBooster.Core.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[9.0.11, 9.0.11]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[9.0.11, 9.0.11]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[9.0.11, 9.0.11]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Service\\GameBooster.Service.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Service\\GameBooster.Service.csproj",
+        "projectName": "GameBooster.Service",
+        "projectPath": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Service\\GameBooster.Service.csproj",
+        "packagesPath": "C:\\Users\\yafpr\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Service\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\yafpr\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Core\\GameBooster.Core.csproj": {
+                "projectPath": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Core\\GameBooster.Core.csproj"
+              },
+              "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Data\\GameBooster.Data.csproj": {
+                "projectPath": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Data\\GameBooster.Data.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[9.0.11, 9.0.11]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[9.0.11, 9.0.11]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[9.0.11, 9.0.11]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Web\\GameBooster.Web.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Web\\GameBooster.Web.csproj",
+        "projectName": "GameBooster.Web",
+        "projectPath": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Web\\GameBooster.Web.csproj",
+        "packagesPath": "C:\\Users\\yafpr\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Web\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\yafpr\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Core\\GameBooster.Core.csproj": {
+                "projectPath": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Core\\GameBooster.Core.csproj"
+              },
+              "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Data\\GameBooster.Data.csproj": {
+                "projectPath": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Data\\GameBooster.Data.csproj"
+              },
+              "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Service\\GameBooster.Service.csproj": {
+                "projectPath": "C:\\Users\\yafpr\\OneDrive\\Masaüstü\\128GB ödevler klasörü\\Üniversite\\3.Sınıf\\1.Dönem\\Veri Tabanı Sistemleri\\PROJE\\GameBooster\\GameBooster.Service\\GameBooster.Service.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Identity.UI": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "SoapCore": {
+              "target": "Package",
+              "version": "[1.2.1.11, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[9.0.11, 9.0.11]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.win-x64",
+              "version": "[9.0.11, 9.0.11]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[9.0.11, 9.0.11]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[9.0.11, 9.0.11]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

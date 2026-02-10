@@ -1,0 +1,17 @@
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\bin\Debug\net9.0\GameBooster.Service.deps.json
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\bin\Debug\net9.0\GameBooster.Service.dll
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\bin\Debug\net9.0\GameBooster.Service.pdb
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\bin\Debug\net9.0\GameBooster.Core.dll
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\bin\Debug\net9.0\GameBooster.Data.dll
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\bin\Debug\net9.0\GameBooster.Core.pdb
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\bin\Debug\net9.0\GameBooster.Data.pdb
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\obj\Debug\net9.0\GameBooster.Service.csproj.AssemblyReference.cache
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\obj\Debug\net9.0\GameBooster.Service.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\obj\Debug\net9.0\GameBooster.Service.AssemblyInfoInputs.cache
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\obj\Debug\net9.0\GameBooster.Service.AssemblyInfo.cs
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\obj\Debug\net9.0\GameBooster.Service.csproj.CoreCompileInputs.cache
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\obj\Debug\net9.0\GameBoos.62967112.Up2Date
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\obj\Debug\net9.0\GameBooster.Service.dll
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\obj\Debug\net9.0\refint\GameBooster.Service.dll
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\obj\Debug\net9.0\GameBooster.Service.pdb
+C:\Users\yafpr\OneDrive\Masaüstü\128GB ödevler klasörü\Üniversite\3.Sınıf\1.Dönem\Veri Tabanı Sistemleri\PROJE\GameBooster\GameBooster.Service\obj\Debug\net9.0\ref\GameBooster.Service.dll

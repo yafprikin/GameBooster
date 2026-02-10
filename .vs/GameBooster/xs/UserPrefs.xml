@@ -1,0 +1,33 @@
+﻿<Properties StartupConfiguration="{4F8516D1-F9CD-4730-88C3-CAE85145E7A8}|https">
+  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
+  <MonoDevelop.Ide.DebuggingService.Breakpoints>
+    <BreakpointStore />
+  </MonoDevelop.Ide.DebuggingService.Breakpoints>
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
+  <MultiItemStartupConfigurations />
+  <MonoDevelop.Ide.ItemProperties.GameBooster.Web PreferredExecutionTarget="/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app" />
+  <MonoDevelop.Ide.Workbench ActiveDocument="GameBooster.Core/Entities/GPU.cs">
+    <Files>
+      <File FileName="GameBooster.Core/Entities/GPU.cs" Line="15" Column="1" />
+      <File FileName="GameBooster.Core/Entities/BaseClass.cs" Line="13" Column="1" />
+      <File FileName="GameBooster.Core/Entities/CPU.cs" Line="13" Column="2" />
+      <File FileName="GameBooster.Core/Entities/Game.cs" Line="11" Column="1" />
+      <File FileName="GameBooster.Core/Entities/AppUser.cs" Line="13" Column="2" />
+      <File FileName="GameBooster.Core/Entities/UserSystem.cs" Line="19" Column="1" />
+      <File FileName="GameBooster.Core/Entities/PredictionLog.cs" Line="18" Column="1" />
+    </Files>
+    <Pads>
+      <Pad Id="ProjectPad">
+        <State name="__root__">
+          <Node name="GameBooster" expanded="True">
+            <Node name="GameBooster.Core" expanded="True">
+              <Node name="Entities" expanded="True">
+                <Node name="GPU.cs" selected="True" />
+              </Node>
+            </Node>
+          </Node>
+        </State>
+      </Pad>
+    </Pads>
+  </MonoDevelop.Ide.Workbench>
+</Properties>

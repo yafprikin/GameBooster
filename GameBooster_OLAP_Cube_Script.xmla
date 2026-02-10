@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================= -->
+<!-- GameBooster OLAP Cube Oluşturma Scripti (XMLA) -->
+<!-- SQL Server Analysis Services Multidimensional -->
+<!-- ============================================= -->
+
+<Create xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ObjectDefinition>
+    <Database xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400">
+      <ID>GameBoosterCube</ID>
+      <Name>GameBoosterCube</Name>
+      <Description>GameBooster OLAP Cube - Oyun Performans Analizi</Description>
+      
+      <!-- Data Source -->
+      <DataSources>
+        <DataSource>
+          <ID>GameBoosterDS</ID>
+          <Name>GameBooster Data Source</Name>
+          <ConnectionString>Provider=SQLNCLI11.1;Data Source=localhost;Initial Catalog=GameBoosterDB;Integrated Security=SSPI;Persist Security Info=False</ConnectionString>
+          <ImpersonationInfo>
+            <ImpersonationMode>ImpersonateServiceAccount</ImpersonationMode>
+          </ImpersonationInfo>
+        </DataSource>
+      </DataSources>
+      
+      <!-- Data Source View -->
+      <DataSourceViews>
+        <DataSourceView>
+          <ID>GameBoosterDSV</ID>
+          <Name>GameBooster Data Source View</Name>
+          <DataSourceID>GameBoosterDS</DataSourceID>
+          <Schema>
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:sql="urn:schemas-microsoft-com:mapping-schema">
+              <xs:element name="GameBoosterDSV">
+                <!-- Fact Table: UserSystems -->
+                <xs:element name="UserSystems" sql:relation="UserSystems">
+                  <xs:complexType>
+                    <xs:all>
+                      <xs:element name="Id" type="xs:int" sql:field="Id" />
+                      <xs:element name="SystemName" type="xs:string" sql:field="SystemName" />
+                      <xs:element name="RamAmount" type="xs:int" sql:field="RamAmount" />
+                      <xs:element name="AppUserId" type="xs:int" sql:field="AppUserId" />
+                      <xs:element name="GPUId" type="xs:int" sql:field="GPUId" />
+                      <xs:element name="CPUId" type="xs:int" sql:field="CPUId" />
+                      <xs:element name="CreatedDate" type="xs:dateTime" sql:field="CreatedDate" />
+                    </xs:all>
+                  </xs:complexType>
+                </xs:element>
+                
+                <!-- Dimension Table: AspNetUsers -->
+                <xs:element name="AspNetUsers" sql:relation="AspNetUsers">
+                  <xs:complexType>
+                    <xs:all>
+                      <xs:element name="Id" type="xs:int" sql:field="Id" />
+                      <xs:element name="UserName" type="xs:string" sql:field="UserName" />
+                      <xs:element name="Email" type="xs:string" sql:field="Email" />
+                      <xs:element name="FirstName" type="xs:string" sql:field="FirstName" />
+                      <xs:element name="LastName" type="xs:string" sql:field="LastName" />
+                      <xs:element name="CreatedDate" type="xs:dateTime" sql:field="CreatedDate" />
+                    </xs:all>
+                  </xs:complexType>
+                </xs:element>
+                
+                <!-- Dimension Table: GPUs -->
+                <xs:element name="GPUs" sql:relation="GPUs">
+                  <xs:complexType>
+                    <xs:all>
+                      <xs:element name="Id" type="xs:int" sql:field="Id" />
+                      <xs:element name="ModelName" type="xs:string" sql:field="ModelName" />
+                      <xs:element name="Vram" type="xs:int" sql:field="Vram" />
+                      <xs:element name="BusWidth" type="xs:int" sql:field="BusWidth" />
+                      <xs:element name="MaxFrequency" type="xs:int" sql:field="MaxFrequency" />
+                    </xs:all>
+                  </xs:complexType>
+                </xs:element>
+                
+                <!-- Dimension Table: CPUs -->
+                <xs:element name="CPUs" sql:relation="CPUs">
+                  <xs:complexType>
+                    <xs:all>
+                      <xs:element name="Id" type="xs:int" sql:field="Id" />
+                      <xs:element name="ModelName" type="xs:string" sql:field="ModelName" />
+                      <xs:element name="CoreCount" type="xs:int" sql:field="CoreCount" />
+                      <xs:element name="Frequency" type="xs:double" sql:field="Frequency" />
+                      <xs:element name="L3Cache" type="xs:int" sql:field="L3Cache" />
+                    </xs:all>
+                  </xs:complexType>
+                </xs:element>
+                
+                <!-- Dimension Table: Games -->
+                <xs:element name="Games" sql:relation="Games">
+                  <xs:complexType>
+                    <xs:all>
+                      <xs:element name="Id" type="xs:int" sql:field="Id" />
+                      <xs:element name="Name" type="xs:string" sql:field="Name" />
+                    </xs:all>
+                  </xs:complexType>
+                </xs:element>
+                
+                <!-- Dimension Table: PredictionLogs -->
+                <xs:element name="PredictionLogs" sql:relation="PredictionLogs">
+                  <xs:complexType>
+                    <xs:all>
+                      <xs:element name="Id" type="xs:int" sql:field="Id" />
+                      <xs:element name="GameName" type="xs:string" sql:field="GameName" />
+                      <xs:element name="PredictedFps" type="xs:double" sql:field="PredictedFps" />
+                      <xs:element name="RamAmount" type="xs:int" sql:field="RamAmount" />
+                      <xs:element name="CreatedDate" type="xs:dateTime" sql:field="CreatedDate" />
+                    </xs:all>
+                  </xs:complexType>
+                </xs:element>
+              </xs:element>
+            </xs:schema>
+          </Schema>
+        </DataSourceView>
+      </DataSourceViews>
+      
+      <!-- Dimensions -->
+      <Dimensions>
+        <!-- Dimension 1: User Dimension -->
+        <Dimension>
+          <ID>DimUser</ID>
+          <Name>DimUser</Name>
+          <Type>Regular</Type>
+          <StorageMode>Molap</StorageMode>
+          <Source>
+            <DataSourceViewID>GameBoosterDSV</DataSourceViewID>
+            <TableID>AspNetUsers</TableID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>UserKey</ID>
+              <Name>User Key</Name>
+              <Type>Key</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source>
+                    <TableID>AspNetUsers</TableID>
+                    <ColumnID>Id</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>UserName</ID>
+              <Name>User Name</Name>
+              <Type>Regular</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <Source>
+                    <TableID>AspNetUsers</TableID>
+                    <ColumnID>UserName</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>UserEmail</ID>
+              <Name>Email</Name>
+              <Type>Regular</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <Source>
+                    <TableID>AspNetUsers</TableID>
+                    <ColumnID>Email</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        
+        <!-- Dimension 2: GPU Dimension -->
+        <Dimension>
+          <ID>DimGPU</ID>
+          <Name>DimGPU</Name>
+          <Type>Regular</Type>
+          <StorageMode>Molap</StorageMode>
+          <Source>
+            <DataSourceViewID>GameBoosterDSV</DataSourceViewID>
+            <TableID>GPUs</TableID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>GpuKey</ID>
+              <Name>GPU Key</Name>
+              <Type>Key</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source>
+                    <TableID>GPUs</TableID>
+                    <ColumnID>Id</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>GpuModel</ID>
+              <Name>GPU Model</Name>
+              <Type>Regular</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <Source>
+                    <TableID>GPUs</TableID>
+                    <ColumnID>ModelName</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>GpuVram</ID>
+              <Name>VRAM</Name>
+              <Type>Regular</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source>
+                    <TableID>GPUs</TableID>
+                    <ColumnID>Vram</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        
+        <!-- Dimension 3: CPU Dimension -->
+        <Dimension>
+          <ID>DimCPU</ID>
+          <Name>DimCPU</Name>
+          <Type>Regular</Type>
+          <StorageMode>Molap</StorageMode>
+          <Source>
+            <DataSourceViewID>GameBoosterDSV</DataSourceViewID>
+            <TableID>CPUs</TableID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>CpuKey</ID>
+              <Name>CPU Key</Name>
+              <Type>Key</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source>
+                    <TableID>CPUs</TableID>
+                    <ColumnID>Id</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>CpuModel</ID>
+              <Name>CPU Model</Name>
+              <Type>Regular</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <Source>
+                    <TableID>CPUs</TableID>
+                    <ColumnID>ModelName</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>CpuCoreCount</ID>
+              <Name>Core Count</Name>
+              <Type>Regular</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source>
+                    <TableID>CPUs</TableID>
+                    <ColumnID>CoreCount</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        
+        <!-- Dimension 4: Game Dimension -->
+        <Dimension>
+          <ID>DimGame</ID>
+          <Name>DimGame</Name>
+          <Type>Regular</Type>
+          <StorageMode>Molap</StorageMode>
+          <Source>
+            <DataSourceViewID>GameBoosterDSV</DataSourceViewID>
+            <TableID>Games</TableID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>GameKey</ID>
+              <Name>Game Key</Name>
+              <Type>Key</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source>
+                    <TableID>Games</TableID>
+                    <ColumnID>Id</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>GameName</ID>
+              <Name>Game Name</Name>
+              <Type>Regular</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <Source>
+                    <TableID>Games</TableID>
+                    <ColumnID>Name</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        
+        <!-- Dimension 5: Time Dimension -->
+        <Dimension>
+          <ID>DimTime</ID>
+          <Name>DimTime</Name>
+          <Type>Time</Type>
+          <StorageMode>Molap</StorageMode>
+          <Source>
+            <DataSourceViewID>GameBoosterDSV</DataSourceViewID>
+            <TableID>UserSystems</TableID>
+          </Source>
+          <Attributes>
+            <Attribute>
+              <ID>DateKey</ID>
+              <Name>Date Key</Name>
+              <Type>Key</Type>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Date</DataType>
+                  <Source>
+                    <TableID>UserSystems</TableID>
+                    <ColumnID>CreatedDate</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <ID>Year</ID>
+              <Name>Year</Name>
+              <Type>Years</Type>
+            </Attribute>
+            <Attribute>
+              <ID>Quarter</ID>
+              <Name>Quarter</Name>
+              <Type>Quarters</Type>
+            </Attribute>
+            <Attribute>
+              <ID>Month</ID>
+              <Name>Month</Name>
+              <Type>Months</Type>
+            </Attribute>
+            <Attribute>
+              <ID>Date</ID>
+              <Name>Date</Name>
+              <Type>Days</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      
+      <!-- Cubes -->
+      <Cubes>
+        <Cube>
+          <ID>GameBoosterCube</ID>
+          <Name>GameBooster Cube</Name>
+          <Description>Oyun Performans Analizi OLAP Cube</Description>
+          <Source>
+            <DataSourceViewID>GameBoosterDSV</DataSourceViewID>
+            <FactTableID>UserSystems</FactTableID>
+          </Source>
+          
+          <!-- Dimensions -->
+          <Dimensions>
+            <Dimension>
+              <CubeDimensionID>DimUser</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>UserKey</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>UserName</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>UserEmail</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>DimGPU</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>GpuKey</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>GpuModel</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>GpuVram</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>DimCPU</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>CpuKey</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>CpuModel</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>CpuCoreCount</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>DimGame</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>GameKey</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>GameName</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>DimTime</CubeDimensionID>
+              <Attributes>
+                <Attribute>
+                  <AttributeID>DateKey</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Year</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Quarter</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Month</AttributeID>
+                </Attribute>
+                <Attribute>
+                  <AttributeID>Date</AttributeID>
+                </Attribute>
+              </Attributes>
+            </Dimension>
+          </Dimensions>
+          
+          <!-- Measures (En az 5 adet) -->
+          <MeasureGroups>
+            <MeasureGroup>
+              <ID>FactUserSystems</ID>
+              <Name>User Systems</Name>
+              <Measures>
+                <!-- Measure 1: Toplam Sistem Sayısı -->
+                <Measure>
+                  <ID>TotalSystems</ID>
+                  <Name>Total Systems</Name>
+                  <AggregateFunction>Count</AggregateFunction>
+                  <Source>
+                    <DataType>Integer</DataType>
+                    <Source>
+                      <TableID>UserSystems</TableID>
+                      <ColumnID>Id</ColumnID>
+                    </Source>
+                  </Source>
+                </Measure>
+                
+                <!-- Measure 2: Ortalama RAM Miktarı -->
+                <Measure>
+                  <ID>AvgRamAmount</ID>
+                  <Name>Average RAM Amount</Name>
+                  <AggregateFunction>Average</AggregateFunction>
+                  <Source>
+                    <DataType>Integer</DataType>
+                    <Source>
+                      <TableID>UserSystems</TableID>
+                      <ColumnID>RamAmount</ColumnID>
+                    </Source>
+                  </Source>
+                </Measure>
+                
+                <!-- Measure 3: Toplam RAM Miktarı -->
+                <Measure>
+                  <ID>TotalRamAmount</ID>
+                  <Name>Total RAM Amount</Name>
+                  <AggregateFunction>Sum</AggregateFunction>
+                  <Source>
+                    <DataType>Integer</DataType>
+                    <Source>
+                      <TableID>UserSystems</TableID>
+                      <ColumnID>RamAmount</ColumnID>
+                    </Source>
+                  </Source>
+                </Measure>
+                
+                <!-- Measure 4: Maksimum RAM Miktarı -->
+                <Measure>
+                  <ID>MaxRamAmount</ID>
+                  <Name>Maximum RAM Amount</Name>
+                  <AggregateFunction>Max</AggregateFunction>
+                  <Source>
+                    <DataType>Integer</DataType>
+                    <Source>
+                      <TableID>UserSystems</TableID>
+                      <ColumnID>RamAmount</ColumnID>
+                    </Source>
+                  </Source>
+                </Measure>
+                
+                <!-- Measure 5: Minimum RAM Miktarı -->
+                <Measure>
+                  <ID>MinRamAmount</ID>
+                  <Name>Minimum RAM Amount</Name>
+                  <AggregateFunction>Min</AggregateFunction>
+                  <Source>
+                    <DataType>Integer</DataType>
+                    <Source>
+                      <TableID>UserSystems</TableID>
+                      <ColumnID>RamAmount</ColumnID>
+                    </Source>
+                  </Source>
+                </Measure>
+                
+                <!-- Measure 6: Ortalama FPS (PredictionLogs'tan) -->
+                <Measure>
+                  <ID>AvgPredictedFps</ID>
+                  <Name>Average Predicted FPS</Name>
+                  <AggregateFunction>Average</AggregateFunction>
+                  <Source>
+                    <DataType>Double</DataType>
+                    <Source>
+                      <TableID>PredictionLogs</TableID>
+                      <ColumnID>PredictedFps</ColumnID>
+                    </Source>
+                  </Source>
+                </Measure>
+              </Measures>
+            </MeasureGroup>
+          </MeasureGroups>
+        </Cube>
+      </Cubes>
+    </Database>
+  </ObjectDefinition>
+</Create>
+

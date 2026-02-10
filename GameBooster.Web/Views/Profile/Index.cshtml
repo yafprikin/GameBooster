@@ -1,0 +1,115 @@
+@model List<GameBooster.Core.Entities.UserSystem>
+
+@{
+    ViewData["Title"] = "Profilim";
+    // Controller'dan gelen listeleri alıyoruz
+    var gpuList = ViewBag.Gpus as List<GameBooster.Core.Entities.GPU>;
+    var cpuList = ViewBag.Cpus as List<GameBooster.Core.Entities.CPU>;
+    var ramOptions = ViewBag.RamOptions as List<int>;
+}
+<div class="container mt-5">
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success mt-4">@TempData["SuccessMessage"]</div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger mt-4">
+            ⚠️ @TempData["ErrorMessage"]
+        </div>
+    }
+    @if (Model.Count > 0)
+    {
+    }
+
+    <div class="card shadow-sm border-success mb-5">
+        <div class="card-header bg-success text-white">
+            <h5 class="m-0">➕ Yeni Sistem Oluştur</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="AddSystem" method="post" class="row g-3 align-items-end">
+
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Sistem Adı</label>
+                    <input type="text" name="systemName" class="form-control" placeholder="Örn: Oyun Canavarı" required>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Ekran Kartı</label>
+                    <select name="gpuId" class="form-select" required>
+                        <option value="">Seçiniz...</option>
+                        @foreach (var gpu in gpuList!)
+                        {
+                            <option value="@gpu.Id">@gpu.ModelName</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">İşlemci</label>
+                    <select name="cpuId" class="form-select" required>
+                        <option value="">Seçiniz...</option>
+                        @foreach (var cpu in cpuList!)
+                        {
+                            <option value="@cpu.Id">@cpu.ModelName</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">RAM</label>
+                    <select name="ramAmount" class="form-select" required>
+                        @foreach (var ram in ramOptions!)
+                        {
+                            <option value="@ram">@ram GB</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-1">
+                    <button type="submit" class="btn btn-success w-100">Ekle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div> @if (Model.Count > 0)
+{
+    <hr class="my-5">
+    <h2 class="mb-4">👤 Kayıtlı Sistemlerim</h2>
+
+    <div class="row">
+        @foreach (var sys in Model)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm border-primary h-100">
+                    <div class="card-header bg-primary text-white d-flex justify-content-between">
+                        <span class="fw-bold">@sys.SystemName</span>
+                        <small>@sys.CreatedDate.ToShortDateString()</small>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2"><strong>🎮 GPU:</strong> @sys.GPU.ModelName</li>
+                            <li class="mb-2"><strong>🧠 CPU:</strong> @sys.CPU.ModelName</li>
+                            <li class="mb-0"><strong>💾 RAM:</strong> @sys.RamAmount GB</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-white text-end">
+                        <form asp-action="DeleteSystem" method="post" class="d-inline">
+
+                            <input type="hidden" name="id" value="@sys.Id" />
+
+                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                onclick="return confirm('Bu sistemi silmek istediğinize emin misiniz?');">
+                                🗑️ Sil
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+</div>
